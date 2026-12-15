@@ -140,3 +140,54 @@ option { background: #18181b; color: #fafafa; }
 /* step connector */
 .step-line { position: absolute; top: 28px; inset-inline: 16%; height: 2px; background: linear-gradient(90deg, #e11d48, #c026d3, #22d3ee); background-size: 200% 100%; animation: sheen 4s linear infinite; opacity: .5; }
 @media (prefers-reduced-motion: reduce) { .guide-scroll, .live-dot, .neon-border::before, .text-gradient-neon, .step-line { animation: none !important; } .reveal { filter: none; } }
+
+/* ================= Christmas promo (temporary, auto-off after the end date) ================= */
+body { padding-top: var(--promo-h, 0px); }
+html[data-xmas="a"] {
+  --color-ink:#050e09; --color-navy:#0f241a; --color-brand-soft:#0f241a;
+  --color-zinc-950:#07110b; --color-zinc-900:#0d1c13; --color-zinc-800:#1d3a2a; --color-zinc-700:#2c5239;
+  --color-brand:#dc2626; --color-brand-dark:#b91c1c; --color-brand-ink:#fbbf24; --color-accent:#fbbf24; --color-brand2:#16a34a;
+  --grad: linear-gradient(120deg, #b91c1c 0%, #dc2626 55%, #16a34a 100%);
+  --x1:#dc2626; --x2:#16a34a; --x3:#fbbf24;
+  --x-banner:linear-gradient(90deg,#b91c1c,#dc2626 45%,#047857);
+  --x-popup:linear-gradient(180deg,#0e2a1c,#0b1a14 55%,#150a0e);
+  --x-box-bg:rgba(16,185,129,.1); --x-box-bd:rgba(52,211,153,.3); --x-box-tx:#a7f3d0;
+  --xr1:#b91c1c; --xr2:#ef4444; --xr3:#fbbf24;
+  --xb0:#ef4444; --xb1:#fbbf24; --xb2:#22c55e; --xb3:#60a5fa; --xb4:#f472b6;
+}
+html[data-xmas="a"] body { background: #050e09; }
+html[data-xmas="a"] header { top: var(--promo-h, 0px) !important; }
+html[data-xmas="a"] .glass { background: linear-gradient(180deg, rgb(255 255 255 / .035), rgb(255 255 255 / .01)), #0d1c13; border-color: #1d3a2a; }
+html[data-xmas="a"] .card-hover:hover { border-color: rgb(251 191 36 / .45); }
+html[data-xmas="a"] .hairline { border-color: #1d3a2a; }
+html[data-xmas="a"] .eyebrow { color: #fbbf24; }
+html[data-xmas="a"] .eyebrow::before { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+html[data-xmas="a"] .progress { background: linear-gradient(90deg, #dc2626, #fbbf24, #16a34a); box-shadow: 0 0 12px rgb(251 191 36 / .6); }
+html[data-xmas="a"] .neon-border::before { background: conic-gradient(from var(--angle), #dc2626, #fbbf24, #16a34a, #dc2626); }
+html[data-xmas="a"] .text-gradient-neon { background-image: linear-gradient(90deg, #fca5a5, #fbbf24, #4ade80, #fbbf24, #fca5a5); }
+html[data-xmas="a"] .step-line { background: linear-gradient(90deg, #dc2626, #fbbf24, #16a34a); background-size: 200% 100%; }
+html[data-xmas="a"] .lift:hover { box-shadow: 0 28px 50px -24px rgb(251 191 36 / .35); }
+html[data-xmas="a"] .bg-brand, html[data-xmas="a"] a.bg-brand, html[data-xmas="a"] button.bg-brand { box-shadow: 0 12px 30px -12px rgb(220 38 38 / .8); }
+
+.xmas-banner { background: var(--x-banner); border-bottom: 1px solid color-mix(in srgb, var(--x3) 45%, transparent); }
+.xmas-popup { background: var(--x-popup); border-color: color-mix(in srgb, var(--x3) 40%, transparent); }
+.xmas-box { background: var(--x-box-bg); border: 1px solid var(--x-box-bd); color: var(--x-box-tx); }
+.xmas-flake { position: absolute; top: -10px; border-radius: 9999px; background: rgba(255,255,255,.85); box-shadow: 0 0 6px rgba(255,255,255,.6); animation: xmas-fall linear infinite; }
+@keyframes xmas-fall { to { transform: translate3d(var(--drift, 0px), 105vh, 0); } }
+@property --xa { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes xmas-spin { to { --xa: 360deg; } }
+@keyframes xmas-twinkle { 0%,100% { opacity: 1; filter: brightness(1.25); } 50% { opacity: .35; filter: brightness(.7); } }
+@keyframes xmas-sweep { 0% { transform: translateX(-120%); } 60%,100% { transform: translateX(120%); } }
+@keyframes xmas-shimmer { to { background-position: 200% 0; } }
+@keyframes xmas-wiggle { 0%,86%,100% { transform: rotate(0) scale(1); } 90% { transform: rotate(-14deg) scale(1.2); } 94% { transform: rotate(12deg) scale(1.2); } 98% { transform: rotate(-6deg); } }
+@keyframes xmas-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes xmas-spark { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(25deg); } }
+@keyframes xmas-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--x3) 55%, transparent); } 70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--x3) 0%, transparent); } }
+@keyframes xmas-swing { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+.xmas-card { position: relative; }
+.xmas-card::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none; background: conic-gradient(from var(--xa), var(--x1), var(--x3), var(--x2), var(--x1)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: xmas-spin 5s linear infinite; }
+.xmas-ribbon { background: linear-gradient(110deg, var(--xr1) 0%, var(--xr2) 35%, var(--xr3) 50%, var(--xr2) 65%, var(--xr1) 100%); background-size: 200% 100%; animation: xmas-shimmer 3s linear infinite, xmas-pulse 2.4s ease-out infinite; }
+.xmas-cta { background-size: 200% 100%; background-image: linear-gradient(110deg,var(--xr1) 0%,var(--xr2) 40%,var(--xr3) 50%,var(--xr2) 60%,var(--xr1) 100%); animation: xmas-shimmer 3s linear infinite; }
+.xmas-gift { display: inline-block; animation: xmas-wiggle 4s ease-in-out infinite; transform-origin: 50% 80%; }
+.xmas-bulb { animation: xmas-twinkle 1.8s ease-in-out infinite; }
+.xmas-swing { transform-origin: 50% 0; animation: xmas-swing 4.5s ease-in-out infinite; }

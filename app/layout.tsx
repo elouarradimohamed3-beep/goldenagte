@@ -7,6 +7,8 @@ import { FOCUS } from '@/lib/seo'
 import { Inter, Noto_Sans_Arabic, Outfit, Plus_Jakarta_Sans } from 'next/font/google'
 import { LangRedirect } from '@/components/lang-redirect'
 import { OfferPopup } from '@/components/offer-popup'
+import { ChristmasPromo } from '@/components/christmas-promo'
+import { PROMO } from '@/lib/promo'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { Analytics } from '@vercel/analytics/next'
 import { CookieBanner } from '@/components/cookie-banner'
@@ -32,7 +34,11 @@ export const viewport: Viewport = { themeColor: '#0b1b3a', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} ${jakarta.variable} ${arabic.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} ${jakarta.variable} ${arabic.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Christmas colours before first paint (visual only; auto-off after the end date) */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(${PROMO.enabled}&&Date.now()<${new Date(PROMO.endsAt).getTime()})document.documentElement.dataset.xmas='a'}catch(e){}` }} />
+      </head>
       <body className="antialiased">
         <CurrencyProvider>
         <LangRedirect />
@@ -43,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppButton />
         <CookieBanner />
         <OfferPopup />
+        <ChristmasPromo />
         </CurrencyProvider>
         <Analytics />
         <GoogleAnalytics />
