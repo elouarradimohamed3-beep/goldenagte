@@ -5,7 +5,7 @@ import { LANG_KEY, NATIVE, homePath, type Lang } from '@/lib/i18n'
 import { UI } from '@/lib/i18n/ui'
 import { useLang } from './use-lang'
 
-const ORDER: Lang[] = ['en', 'fr', 'es', 'de', 'pt', 'pl', 'el', 'ar']
+const ORDER: Lang[] = ['en', 'fr', 'es', 'de', 'pt', 'it', 'pl', 'el', 'ar']
 
 export function LangSwitcher({ className = '' }: { className?: string }) {
   const lang = useLang()

@@ -106,6 +106,28 @@ export const OVERRIDES: Partial<Record<Lang, Override>> = {
       legal: { q: 'A IPTV é legal em Portugal?', a: 'Depende do serviço e do conteúdo que oferece, e as regras variam consoante o país e mudam ao longo do tempo. Escolha um fornecedor transparente sobre o que vende, guarde os recibos e verifique a regulamentação que se aplica a si.' },
     },
   },
+  it: {
+    area: 'IT',
+    focus: { keyword: 'IPTV Italia', db: 'it', volume: 0, kd: 0, also: 'volume e KD da verificare in Semrush (database it)' },
+    meta: { title: 'IPTV Italia: abbonamento IPTV da 20 $ al mese', description: 'IPTV Italia: un servizio affidabile con TV in diretta, film e serie in HD e 4K su ogni dispositivo. Abbonamento IPTV da 7 $ al giorno, rimborso entro 7 giorni.' },
+    hero: {
+      h1: 'IPTV Italia: un servizio IPTV affidabile per TV in diretta, film e serie',
+      p: 'Scegli un {sub} da 20 $ al mese oppure passa a {prem} per avere il 4K e fino a 5 schermi. Ricevi i dati di accesso in pochi minuti e guardi su Smart TV, Fire Stick, telefono o computer in Italia e in qualsiasi parte del mondo.',
+    },
+    service: {
+      eyebrow: 'IPTV Italia', title: 'IPTV Italia: che cos’è?',
+      p1: '**IPTV Italia** è un servizio che porta canali TV in diretta e film e serie on demand attraverso la tua connessione internet, senza decoder via cavo né parabola. Guardi su Smart TV, Fire TV Stick, telefono o computer.',
+      p2: 'Scegli un {sub} della durata che preferisci, ricevi i dati di accesso in pochi minuti e accedi a un’app. Se cerchi la migliore IPTV invece di un elenco di canali a caso, guarda il rimborso, l’assistenza e la chiarezza dei prezzi. Per l’immagine più nitida o più schermi in contemporanea scopri {prem}.',
+    },
+    faq: {
+      lead: [
+        { q: 'IPTV Italia: come funziona?', a: 'Con IPTV Italia guardi la TV in diretta e film e serie on demand attraverso internet, senza parabola né decoder. Ti abboni, ricevi i dati di accesso in pochi minuti e accedi a un’app su Smart TV, Fire TV Stick, telefono o computer.' },
+        { q: 'Quanto costa un abbonamento IPTV in Italia e dove si acquista?', a: 'Puoi acquistare l’abbonamento IPTV direttamente qui, tramite WhatsApp. I nostri piani partono da 7 $ per un giorno e 20 $ per un mese (circa 18 € al mese), e il piano annuale costa molto meno al mese. I prezzi sono in dollari e li mostriamo anche in euro; il prezzo finale viene confermato su WhatsApp.' },
+      ],
+      availability: { q: 'L’IPTV è disponibile in Italia?', a: 'Sì. Il nostro servizio IPTV funziona in tutta Italia e nel resto del mondo, con assistenza su WhatsApp a tutte le ore e guide all’installazione per i dispositivi più comuni. I prezzi sono in dollari e li mostriamo anche in euro.' },
+      legal: { q: 'L’IPTV è legale in Italia?', a: 'Dipende dal servizio e dai contenuti offerti, e le regole variano da paese a paese e cambiano nel tempo. Scegli un fornitore trasparente su ciò che vende, conserva le ricevute e verifica le norme che ti riguardano.' },
+    },
+  },
   pl: {
     area: 'PL',
     focus: { keyword: 'IPTV Polska', db: 'pl', volume: 1600, kd: 15, also: 'lista IPTV 110 · IPTV pl 110 · najlepsze IPTV 90 (reszta < 100)' },

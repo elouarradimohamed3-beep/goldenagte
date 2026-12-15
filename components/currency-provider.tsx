@@ -16,7 +16,7 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     try { saved = localStorage.getItem(KEY) } catch {}
     const auto = detectCurrency()
     // France, Spain, Germany, Portugal, Poland and Greece pages default to euros when the browser gives no other hint.
-    const byLang: Currency = ['fr', 'es', 'de', 'pt', 'pl', 'el'].includes(lang) && auto === 'USD' ? 'EUR' : auto
+    const byLang: Currency = ['fr', 'es', 'de', 'pt', 'it', 'pl', 'el'].includes(lang) && auto === 'USD' ? 'EUR' : auto
     set(saved === 'USD' || saved === 'EUR' || saved === 'CAD' ? saved : byLang)
   }, [lang])
   const setCurrency = useCallback((c: Currency) => {
