@@ -1,5 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { usePromo } from './use-promo'
+import { useLang } from './use-lang'
+import { XMAS } from '@/lib/i18n/xmas'
 import { Clapperboard, Baby, Newspaper, Play, Popcorn, Trophy, Music2 } from 'lucide-react'
 
 const SCENES = [
@@ -7,6 +10,12 @@ const SCENES = [
   { Icon: Clapperboard, tag: 'Movies', title: 'Premiere tonight', meta: 'Full HD · On demand', from: '#7c3aed', via: '#4f46e5', to: '#22d3ee' },
   { Icon: Newspaper, tag: '24/7 news', title: 'Breaking now', meta: 'Live · HD', from: '#0891b2', via: '#2563eb', to: '#7c3aed' },
   { Icon: Popcorn, tag: 'Series', title: 'New season', meta: 'All episodes · 4K', from: '#c026d3', via: '#e11d48', to: '#f97316' },
+]
+const XMAS_SCENES = [
+  { ...SCENES[0], from: '#b91c1c', via: '#dc2626', to: '#14532d' },
+  { ...SCENES[1], from: '#14532d', via: '#16a34a', to: '#b45309' },
+  { ...SCENES[2], from: '#b45309', via: '#d97706', to: '#991b1b' },
+  { ...SCENES[3], from: '#991b1b', via: '#15803d', to: '#fbbf24' },
 ]
 const GUIDE = ['Football · Live', 'Movie premiere', 'World news', 'Kids cartoons', 'Music hits', 'Documentary', 'Series marathon', 'Tennis · Live']
 
@@ -17,9 +26,29 @@ export function DeviceMockup() {
     const t = setInterval(() => setI((x) => (x + 1) % SCENES.length), 3600)
     return () => clearInterval(t)
   }, [])
-  const s = SCENES[i]
+  const xmas = usePromo()
+  const x = XMAS[useLang()]
+  const s = xmas ? XMAS_SCENES[i] : SCENES[i]
   return (
     <div className="float-y relative mx-auto w-full max-w-xl">
+      {xmas && (
+        <>
+          <svg viewBox="0 0 120 100" className="pointer-events-none absolute -left-4 -top-9 z-20 h-16 w-20 -rotate-12 sm:-left-7 sm:-top-12 sm:h-24 sm:w-28" aria-hidden="true">
+            <path d="M14 78 C18 30 52 8 96 22 C80 30 74 46 80 78 Z" fill="#d11a2a" />
+            <path d="M14 78 C18 30 52 8 96 22 C86 28 80 36 76 46 C60 30 34 36 22 62 Z" fill="#ef3340" opacity=".55" />
+            <rect x="8" y="72" width="82" height="18" rx="9" fill="#fff" />
+            <circle cx="98" cy="22" r="11" fill="#fff" />
+          </svg>
+          <div className="pointer-events-none absolute inset-x-8 -top-1 z-10 flex justify-between" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, k) => (
+              <span key={k} className="xmas-bulb block h-2 w-1.5 rounded-b-full" style={{ background: `var(--xb${k % 5})`, boxShadow: `0 0 8px 2px var(--xb${k % 5})`, animationDelay: `${(k % 5) * 0.3}s`, marginTop: k % 2 ? 6 : 10 }} />
+            ))}
+          </div>
+          <div className="absolute -bottom-4 end-3 z-20 rounded-2xl border border-(--x3)/50 bg-black/90 px-3 py-2 text-xs font-extrabold text-white shadow-xl backdrop-blur sm:end-8 sm:text-sm">
+            <span className="xmas-gift">🎁</span> <span className="text-(--x3)">{x.free.replace('{n}', '3')}</span>
+          </div>
+        </>
+      )}
       <div className="pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] opacity-60 blur-3xl transition-colors duration-1000" style={{ background: `radial-gradient(closest-side, ${s.via}55, transparent)` }} />
       <div className="rounded-2xl bg-[#0d0b16] p-2.5 shadow-[0_40px_120px_-30px_rgba(192,38,211,.6)] ring-1 ring-white/10">
         <div className="overflow-hidden rounded-xl bg-[#12101d]">

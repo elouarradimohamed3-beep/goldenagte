@@ -9,6 +9,7 @@ import { UI } from '@/lib/i18n/ui'
 import { homePath } from '@/lib/i18n'
 import { useCurrency } from './currency-provider'
 import { useLang } from './use-lang'
+import { usePromo } from './use-promo'
 
 const KEY = 'gg-offer-seen'
 const COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000
@@ -17,6 +18,7 @@ const SKIP = ['/legal', '/privacy-policy', '/cookie-policy', '/dmca', '/trial']
 /** One-time offer for the 1-year plan: after ~15 s, after scrolling about two screens (or 40% of a short page), or when the mouse leaves the top of the page. */
 export function OfferPopup() {
   const lang = useLang()
+  const promo = usePromo()
   const path = usePathname() ?? '/'
   const { currency } = useCurrency()
   const [open, setOpen] = useState(false)
@@ -61,7 +63,7 @@ export function OfferPopup() {
     return () => document.removeEventListener('keydown', onKey)
   }, [open, dismiss])
 
-  if (!open) return null
+  if (!open || promo) return null
   const saving = plan.save ?? 68
   const order = currency === 'USD' ? plan.order : `${plan.order} (${convert(plan.price, currency)} ${currency})`
   return (
